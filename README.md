@@ -1,5 +1,7 @@
 # Denyut Harga Jogja: Tren dan Pola Musiman Inflasi Bulanan Provinsi DIY
 
+**Dashboard interaktif:** https://connect.posit.cloud/shofisalsabila/content/01a22bd8-b581-e51d-7c66-d47c8165df11
+
 Analisis runtun waktu dasar dengan R atas inflasi bulanan (month-to-month) Provinsi DI Yogyakarta, Januari 2019 – Oktober 2026. Analisis ini bersifat **deskriptif**: tidak menguji penyebab dan tidak meramal.
 
 ## Pertanyaan analisis
