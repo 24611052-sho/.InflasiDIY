@@ -8,16 +8,19 @@ Analisis runtun waktu dasar dengan R atas inflasi bulanan (month-to-month) Provi
 1. Ke arah mana inflasi bulanan DIY bergerak dari waktu ke waktu?
 2. Apakah bulan tertentu cenderung lebih tinggi atau lebih rendah setiap tahun?
 3. Seberapa besar naik-turun itu yang bersifat musiman dibanding acak?
+4. Apakah inflasi tahunan (y-on-y) DIY bergerak searah dengan inflasi nasional?
 
 ## Sumber data
 - BPS Provinsi DI Yogyakarta, tabel *Indeks Harga Konsumen dan Inflasi Bulanan (Persen)*: https://yogyakarta.bps.go.id/id/statistics-table/2/MzM0IzI=/indeks-harga-konsumen-dan-inflasi-bulanan--persen-.html 
 - Diunduh 29 November 2026. Cakupan: 94 bulan (Jan 2019 – Okt 2026). November–Desember 2026 belum terbit.
 - File mentah: `data/raw/`; data bersih: `data/clean/inflasi_diy_bulanan.csv`.
+- Inflasi nasional y-on-y: tabel Bank Indonesia (https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx), disalin ke `data/raw/inflasi_nasional_bi_yoy.txt` pada. Data sampai September 2026.
 
 ## Metode singkat
 1. **Pembersihan:** tabel BPS berbentuk lebar diubah menjadi satu baris per bulan. Dipakai kolom inflasi m-to-m resmi, bukan dihitung ulang dari IHK, karena tahun dasar IHK berubah (terlihat dari lompatan IHK pada Jan 2020 dan Jan 2024).
 2. **Eksplorasi:** rata-rata dan median per bulan, plus uji kepekaan dengan membuang 2025.
 3. **Dekomposisi STL** (model aditif, `robust = TRUE`, pola musiman `periodic`) pada deret waktu bulanan.
+4. **Perbandingan DIY vs nasional:** inflasi y-on-y DIY diturunkan dari m-to-m BPS dengan mengalikan 12 faktor bulanan terakhir, (1+m1/100)×…×(1+m12/100)−1, lalu dibandingkan dengan y-on-y nasional (Des 2019 – Sep 2026). Rumus dicek terhadap dua angka y-on-y DIY yang diterbitkan BPS (Mar dan Apr 2025); selisihnya 0,01 poin akibat pembulatan.
 
 ## Tiga temuan utama
 **1. Inflasi bulanan umumnya kecil, dengan satu tahun yang ekstrem.** Separuh bulan berada di antara 0,05% dan 0,42% (median 0,23%). Nilai terendah (−0,86%, Feb 2025) dan tertinggi (+1,67%, Apr 2025) terjadi di tahun yang sama dan masuk ke komponen *sisa*, bukan pola tahunan.
@@ -38,6 +41,8 @@ Analisis runtun waktu dasar dengan R atas inflasi bulanan (month-to-month) Provi
 - Dua sel IHK di tabel sumber tampak janggal (Jan 2023 dan Mar 2025: nilainya sama dengan bulan/tahun lain dan tidak cocok dengan m-to-m terbit). Kolom IHK tidak dipakai untuk analisis.
 - Tahun dasar IHK berubah dan cakupan wilayah hitungan IHK mungkin berubah antarperiode; hal ini belum dipastikan.
 - Hanya inflasi umum; tidak ada pemisahan per kelompok pengeluaran.
+- Y-on-y DIY adalah angka turunan, bukan angka terbitan langsung BPS (galat pembulatan sekitar 0,01–0,02 poin).
+- Bobot belanja DIY dan nasional berbeda, dan y-on-y menghapus pola musiman, sehingga perbandingan ini tidak bisa menyimpulkan perbedaan pola musiman.
 
 ## Cara menjalankan
 Buka `inflasi-diy.Rproj` di RStudio → *Session → Restart R* → *Source* `analisis_inflasi_diy.R`. Dibuat dengan R 4.4.1; paket: `tidyverse`, `lubridate`.
